@@ -4,9 +4,29 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Labb2_Database_FridaKarlsson_NEU26G"
+        xmlns:views="clr-namespace:Labb2_Database_FridaKarlsson_NEU26G.Views"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        WindowStartupLocation="CenterScreen"
+        Language="sv-SE"
+        Title="Bokhandel" Height="600" Width="950" MinHeight="613" MinWidth="670">
     <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
 
+        <TabControl Margin="10">
+            <TabItem Header="Lagersaldo">
+                <views:InventoryView />
+            </TabItem>
+            <TabItem Header="Böcker">
+                <views:BöckerView />
+            </TabItem> 
+            <TabItem Header="Författare">
+                <views:AuthorsView />
+            </TabItem>
+        </TabControl>
+
+        <TextBlock Grid.Row="1" Text="Redo" Margin="5" />
     </Grid>
 </Window>
