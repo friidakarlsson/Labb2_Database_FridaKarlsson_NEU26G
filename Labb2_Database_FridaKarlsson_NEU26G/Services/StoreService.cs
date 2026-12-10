@@ -8,7 +8,7 @@ namespace Labb2_Database_FridaKarlsson_NEU26G.Services;
 
 public class StoreService
 {
-    public async Task<List<Butiker>> GetStoresAsync()
+    public async Task<List<Butiker>> GetAllStoresAsync()
     {
         await using var context = new Labb1FridaKarlssonNeu26gContext();
 

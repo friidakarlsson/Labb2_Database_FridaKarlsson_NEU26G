@@ -1,0 +1,175 @@
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using Labb2_Database_FridaKarlsson_NEU26G.Models;
+using Labb2_Database_FridaKarlsson_NEU26G.Services;
+using CommunityToolkit.Mvvm.Input;
+using System.Windows;
+using Microsoft.Identity.Client;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Text;
+using System.Runtime.CompilerServices;
+
+namespace Labb2_Database_FridaKarlsson_NEU26G.ViewModels;
+
+partial public class InventoryViewModel : ObservableObject
+{
+    private readonly StoreService _storeService;
+    private readonly InventoryService _inventoryService;
+    private readonly BookService _bookService; 
+
+    public InventoryViewModel()
+    {
+        _storeService = new StoreService();
+        _inventoryService = new InventoryService();
+        _bookService = new BookService();
+    }
+
+    [ObservableProperty]
+    private ObservableCollection<Butiker> _stores = new ObservableCollection<Butiker>();
+
+    [ObservableProperty]
+    private ObservableCollection<Lagersaldo> _inventory = new ObservableCollection<Lagersaldo>();
+
+    [ObservableProperty]
+    private ObservableCollection<Böcker> _books = new ObservableCollection<Böcker>();
+
+    [ObservableProperty]
+    private Butiker? _selectedStore;
+
+    [ObservableProperty]
+    private Lagersaldo? _selectedInventory;
+
+    [ObservableProperty]
+    private Böcker? _selectedBook;
+
+    [ObservableProperty]
+    private string _selectedNumber = "1";
+
+
+    partial void OnSelectedStoreChanged(Butiker? value)
+    {
+        _ = LoadInventoryAsync();
+    }
+
+    [RelayCommand]
+    private async Task AddStockAsync()
+    {
+        int number = 0;
+
+        if (SelectedBook == null)
+        {
+            MessageBox.Show("Du måste välja en bok.");
+            return;
+        }
+
+        if (!TryValidateStockInput(ref number)) return;
+
+        try
+        {
+            await _inventoryService.AddOrUpdateStockAsync(SelectedStore!.ButikId, SelectedBook.Isbn13, number);
+            await LoadInventoryAsync();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Boken gick inte att lägga till i lagersaldo: {ex.Message}");
+        }
+    }
+
+    [RelayCommand]
+    private async Task RemoveStockAsync()
+    {
+        int number = 0;
+
+        if (SelectedInventory == null)
+        {
+            MessageBox.Show("Du måste välja en bok.");
+            return;
+        }
+
+        if (!TryValidateStockInput(ref number)) return;
+
+        try
+        {
+            await _inventoryService.RemoveStockAsync(SelectedStore!.ButikId, SelectedInventory.Isbn, number);
+            await LoadInventoryAsync();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Boken gick inte ta bort från lagersaldot: {ex.Message}");
+        }
+    }
+
+    [RelayCommand]
+    private async Task LoadDataAsync()
+    {
+        try
+        {
+            var allStores = await _storeService.GetAllStoresAsync();
+            var allBooks = await _bookService.GetAllBooksAsync();
+
+            Stores.Clear();
+            Books.Clear();
+
+            foreach (var store in allStores)
+            {
+                Stores.Add(store);
+            }
+
+            foreach (var book in allBooks)
+            {
+                Books.Add(book);
+            }
+
+            SelectedStore = Stores.FirstOrDefault();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Kunde ej hämta data från databasen: {ex.Message}");
+        }        
+    }
+
+    private bool TryValidateStockInput(ref int number)
+    {
+        if (SelectedStore == null)
+        {
+            MessageBox.Show("Du måste välja en butik.");
+            return false;
+        }
+
+        if (int.TryParse(SelectedNumber, out number) == false)
+        {
+            MessageBox.Show("Antal är angivet i fel format.");
+            return false;
+        }
+
+        if (number <= 0)
+        {
+            MessageBox.Show("Antal kan inte vara 0 eller negativt.");
+            return false;
+        }
+        return true;
+    }
+
+    private async Task LoadInventoryAsync()
+    {
+        Inventory.Clear();
+
+        if (SelectedStore == null) return;
+
+        try
+        {
+            var inventories = await _inventoryService.GetInventoryByStoreAsync(SelectedStore.ButikId);
+
+            foreach (var inventory in inventories)
+            {
+                Inventory.Add(inventory);
+            }
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Kunde ej hämta data från databasen: {ex.Message}");
+        }
+    }
+
+}
