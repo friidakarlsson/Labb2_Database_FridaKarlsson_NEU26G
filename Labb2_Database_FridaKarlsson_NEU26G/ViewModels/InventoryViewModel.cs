@@ -3,12 +3,8 @@ using Labb2_Database_FridaKarlsson_NEU26G.Models;
 using Labb2_Database_FridaKarlsson_NEU26G.Services;
 using CommunityToolkit.Mvvm.Input;
 using System.Windows;
-using Microsoft.Identity.Client;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Text;
-using System.Runtime.CompilerServices;
+
 
 namespace Labb2_Database_FridaKarlsson_NEU26G.ViewModels;
 

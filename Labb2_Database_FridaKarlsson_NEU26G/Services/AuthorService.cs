@@ -51,7 +51,7 @@ public class AuthorService
         await context.SaveChangesAsync();
     }
 
-    public async Task DeleteAuthorAsync(int id)
+    public async Task RemoveAuthorAsync(int id)
     {
         await using var context = new Labb1FridaKarlssonNeu26gContext();
 
@@ -71,7 +71,6 @@ public class AuthorService
 
         await context.SaveChangesAsync();
     }
-
 
     private static void ValidateAuthor(Författare author)
     {

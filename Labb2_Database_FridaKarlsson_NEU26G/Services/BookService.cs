@@ -65,7 +65,7 @@ public class BookService
         await context.SaveChangesAsync();
     }
 
-    public async Task DeleteBookAsync(Böcker book)
+    public async Task RemoveBookAsync(Böcker book)
     {
         await using var context = new Labb1FridaKarlssonNeu26gContext();
 
