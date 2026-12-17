@@ -8,7 +8,7 @@ using System.Windows;
 
 namespace Labb2_Database_FridaKarlsson_NEU26G.ViewModels;
 
-partial public class BooksViewModel : ObservableObject
+public partial class BooksViewModel : ObservableObject
 {
     private readonly BookService _bookService;
     private readonly AuthorService _authorService;
@@ -38,13 +38,17 @@ partial public class BooksViewModel : ObservableObject
     private string _price = string.Empty;
 
     [ObservableProperty]
-    private DateOnly? _releaseDate;
+    private DateTime? _releaseDate;
 
     [ObservableProperty]
     private Böcker? _selectedBook;
 
     [ObservableProperty]
     private ObservableCollection<Författare> _selectedAuthors = new ObservableCollection<Författare>();
+
+    [ObservableProperty]
+    private string _bookSearch = string.Empty;
+    private List<Böcker> _allBooks = new List<Böcker>();
 
 
     partial void OnSelectedBookChanged(Böcker? value)
@@ -66,7 +70,7 @@ partial public class BooksViewModel : ObservableObject
             Title = value.Titel;
             Language = value.Språk;
             Price = value.Pris.ToString();
-            ReleaseDate = value.Utgivningsdatum;
+            ReleaseDate = value.Utgivningsdatum?.ToDateTime(TimeOnly.MinValue);
         }
         else
         {
@@ -74,16 +78,24 @@ partial public class BooksViewModel : ObservableObject
         }
     }
 
-    [RelayCommand]
-    private async Task AddBookAsync()
-    { 
-        if (!decimal.TryParse(Price, out decimal pris) || pris <= 0)
-        {
-            MessageBox.Show("Priset måste vara ett giltigt positivt tal.");
-            return;
-        }
+    partial void OnBookSearchChanged(string value)
+    {
+        Books.Clear();
 
-        var newBook = new Böcker() { Isbn13 = Isbn13, Titel = Title, Språk = Language, Pris = pris, Utgivningsdatum = ReleaseDate, Författars = SelectedAuthors.ToList() };
+        foreach(var book in _allBooks)
+        {
+            if (book.Titel.Contains(value, StringComparison.OrdinalIgnoreCase) || book.Isbn13.Contains(value, StringComparison.OrdinalIgnoreCase))
+            {
+                Books.Add(book);
+            }
+        }
+    }
+
+    private async Task AddBookAsync()
+    {
+        decimal.TryParse(Price, out decimal pris);
+
+        var newBook = new Böcker() { Isbn13 = Isbn13, Titel = Title, Språk = Language, Pris = pris, Utgivningsdatum = ReleaseDate.HasValue ? DateOnly.FromDateTime(ReleaseDate.Value) : null, Författars = SelectedAuthors.ToList() };
 
         try
         {
@@ -97,7 +109,6 @@ partial public class BooksViewModel : ObservableObject
         }
     }
 
-    [RelayCommand]
     private async Task UpdateBookAsync()
     {
         if (SelectedBook == null)
@@ -112,7 +123,7 @@ partial public class BooksViewModel : ObservableObject
             return;
         }
 
-        var bookToUpdate = new Böcker() { Isbn13 = SelectedBook.Isbn13, Titel = Title, Språk = Language, Pris = pris, Utgivningsdatum = ReleaseDate, Författars = SelectedAuthors.ToList() };
+        var bookToUpdate = new Böcker() { Isbn13 = SelectedBook.Isbn13, Titel = Title, Språk = Language, Pris = pris, Utgivningsdatum = ReleaseDate.HasValue ? DateOnly.FromDateTime(ReleaseDate.Value) : null, Författars = SelectedAuthors.ToList() };
 
         try
         {
@@ -135,6 +146,8 @@ partial public class BooksViewModel : ObservableObject
             return;
         }
 
+        if (MessageBox.Show($"Är du säker på att du vill ta bort {SelectedBook.Titel}?", "Bekräfta borttagning", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
+
         try
         {
             await _bookService.RemoveBookAsync(SelectedBook);
@@ -152,6 +165,7 @@ partial public class BooksViewModel : ObservableObject
     {
         Books.Clear();
         Authors.Clear();
+        _allBooks.Clear();
 
         try
         {
@@ -161,6 +175,7 @@ partial public class BooksViewModel : ObservableObject
             foreach (var book in books)
             {
                 Books.Add(book);
+                _allBooks.Add(book);
             }
 
             foreach (var author in authors)
@@ -172,9 +187,27 @@ partial public class BooksViewModel : ObservableObject
         {
             MessageBox.Show($"Kunde ej hämta böcker från databasen: {ex.Message}");
         }
-
     }
 
+    [RelayCommand]
+    private async Task SaveBookAsync()
+    {
+        if(SelectedBook == null)
+        {
+            await AddBookAsync();
+        }
+        else
+        {
+            await UpdateBookAsync();
+        }
+    }
+
+    [RelayCommand]
+    private void ClearForm()
+    {
+        SelectedBook = null;
+        ClearBookInputFields();
+    }
 
     private void ClearBookInputFields()
     {

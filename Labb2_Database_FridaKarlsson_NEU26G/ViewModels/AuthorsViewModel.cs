@@ -7,7 +7,7 @@ using System.Windows;
 
 namespace Labb2_Database_FridaKarlsson_NEU26G.ViewModels;
 
-partial public class AuthorsViewModel : ObservableObject
+public partial class AuthorsViewModel : ObservableObject
 {
     private readonly AuthorService _authorService;
 
@@ -29,10 +29,11 @@ partial public class AuthorsViewModel : ObservableObject
     private string _authorLastname = string.Empty;
 
     [ObservableProperty]
-    private DateOnly? _authorBirthDay;
+    private DateTime? _authorBirthDay;
 
     [ObservableProperty]
     private string _authorSearch = string.Empty;
+    private List<Författare> _allAuthors = new List<Författare>();
 
     partial void OnSelectedAuthorChanged(Författare? value)
     {
@@ -40,7 +41,7 @@ partial public class AuthorsViewModel : ObservableObject
         {
             AuthorFirstname = value.Förnamn;
             AuthorLastname = value.Efternamn;
-            AuthorBirthDay = value.Födelsedatum;
+            AuthorBirthDay = value.Födelsedatum?.ToDateTime(TimeOnly.MinValue);
         }
         else
         {
@@ -48,11 +49,22 @@ partial public class AuthorsViewModel : ObservableObject
         }
     }
 
-    [RelayCommand]
+    partial void OnAuthorSearchChanged(string value)
+    {
+        Authors.Clear();
+
+        foreach (var author in _allAuthors)
+        {
+            if (author.FörfattarNamn.Contains(value, StringComparison.OrdinalIgnoreCase))
+            {
+                Authors.Add(author);
+            }
+        }
+    }
+
     private async Task AddAuthorAsync()
     {
-
-        var newAuthor = new Författare() { Förnamn = AuthorFirstname, Efternamn = AuthorLastname, Födelsedatum = AuthorBirthDay };
+        var newAuthor = new Författare() { Förnamn = AuthorFirstname, Efternamn = AuthorLastname, Födelsedatum = AuthorBirthDay.HasValue ? DateOnly.FromDateTime(AuthorBirthDay.Value) : null };
 
         try
         {
@@ -66,7 +78,6 @@ partial public class AuthorsViewModel : ObservableObject
         }
     }
 
-    [RelayCommand]
     private async Task UpdateAuthorAsync()
     {
         if (SelectedAuthor == null)
@@ -75,7 +86,7 @@ partial public class AuthorsViewModel : ObservableObject
             return;
         }
 
-        var authorToUpdate = new Författare() { Id = SelectedAuthor.Id, Förnamn = AuthorFirstname, Efternamn = AuthorLastname, Födelsedatum = AuthorBirthDay };
+        var authorToUpdate = new Författare() { Id = SelectedAuthor.Id, Förnamn = AuthorFirstname, Efternamn = AuthorLastname, Födelsedatum = AuthorBirthDay.HasValue ? DateOnly.FromDateTime(AuthorBirthDay.Value): null };
 
         try
         {
@@ -98,6 +109,8 @@ partial public class AuthorsViewModel : ObservableObject
             return;
         }
 
+        if (MessageBox.Show($"Är du säker på att du vill ta bort författare {SelectedAuthor.Förnamn} {SelectedAuthor.Efternamn}?", "Bekräfta borttagning", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
+
         try
         {
             await _authorService.RemoveAuthorAsync(SelectedAuthor.Id);
@@ -114,6 +127,7 @@ partial public class AuthorsViewModel : ObservableObject
     private async Task LoadAllAuthorsAsync()
     {
         Authors.Clear();
+        _allAuthors.Clear();
 
         try
         {
@@ -122,14 +136,34 @@ partial public class AuthorsViewModel : ObservableObject
             foreach (var author in authors)
             {
                 Authors.Add(author);
+                _allAuthors.Add(author);
             }
         }
         catch (Exception ex)
         {
             MessageBox.Show($"Kunde ej hämta författare från databasen: {ex.Message}");
+        }        
+    }
+
+    [RelayCommand]
+    private async Task SaveAuthorAsync()
+    {
+        if(SelectedAuthor == null)
+        {
+            await AddAuthorAsync();
+        }
+        else
+        {
+            await UpdateAuthorAsync();
         }
     }
 
+    [RelayCommand]
+    private void ClearForm()
+    {
+        SelectedAuthor = null;
+        ClearAuthorInputFields();
+    }
     private void ClearAuthorInputFields()
     {
         AuthorFirstname = string.Empty;

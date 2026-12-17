@@ -1,26 +1,63 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Windows;
+﻿using Labb2_Database_FridaKarlsson_NEU26G.ViewModels;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using System.Windows;
+using Labb2_Database_FridaKarlsson_NEU26G.Services;
+using Labb2_Database_FridaKarlsson_NEU26G.Models;
 
-namespace Labb2_Database_FridaKarlsson_NEU26G.Views
+
+namespace Labb2_Database_FridaKarlsson_NEU26G.Views;
+
+/// <summary>
+/// Interaction logic for BöckerView.xaml
+/// </summary>
+public partial class BöckerView : UserControl
 {
-    /// <summary>
-    /// Interaction logic for BöckerView.xaml
-    /// </summary>
-    public partial class BöckerView : UserControl
+    private readonly BooksViewModel _booksViewModel;
+
+    private bool _isSyncing = false;
+    public BöckerView()
     {
-        public BöckerView()
+        InitializeComponent();
+
+        DataContext = _booksViewModel = new BooksViewModel();
+
+        _booksViewModel.SelectedAuthors.CollectionChanged += SelectedAuthors_CollectionChanged;
+
+        Loaded += BöckerView_Loaded;
+    }
+
+    private void SelectedAuthors_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+    {
+        if (_isSyncing) return;
+
+        _isSyncing = true;
+        AuthorListBox.SelectedItems.Clear();
+
+        foreach (Författare author in _booksViewModel.SelectedAuthors)
         {
-            InitializeComponent();
+            AuthorListBox.SelectedItems.Add(author);
         }
+
+        _isSyncing = false;
+    }
+
+    private async void BöckerView_Loaded(object sender, RoutedEventArgs e)
+    {
+        await _booksViewModel.LoadAllBooksCommand.ExecuteAsync(null);
+    }
+
+    private void AuthorListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_isSyncing) return;
+
+        _isSyncing = true;
+        _booksViewModel.SelectedAuthors.Clear();
+
+        foreach (Författare author in AuthorListBox.SelectedItems)
+        {
+            _booksViewModel.SelectedAuthors.Add(author);
+        }
+
+        _isSyncing = false;
     }
 }

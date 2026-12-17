@@ -1,26 +1,31 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Windows;
+﻿
+using Labb2_Database_FridaKarlsson_NEU26G.ViewModels;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
-namespace Labb2_Database_FridaKarlsson_NEU26G.Views
+namespace Labb2_Database_FridaKarlsson_NEU26G.Views;
+
+/// <summary>
+/// Interaction logic for AuthorsView.xaml
+/// </summary>
+public partial class AuthorsView : UserControl
 {
-    /// <summary>
-    /// Interaction logic for AuthorsView.xaml
-    /// </summary>
-    public partial class AuthorsView : UserControl
+    private readonly AuthorsViewModel _authorsViewModel;
+    public AuthorsView()
     {
-        public AuthorsView()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
+
+        DataContext = _authorsViewModel = new AuthorsViewModel();
+
+        Loaded += AuthorsView_Loaded;
+    }
+
+    private async void AuthorsView_Loaded(object sender, System.Windows.RoutedEventArgs e)
+    {
+        await _authorsViewModel.LoadAllAuthorsCommand.ExecuteAsync(null);
+    }
+
+    private void NewButton_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        FirstNameTextBox.Focus();
     }
 }

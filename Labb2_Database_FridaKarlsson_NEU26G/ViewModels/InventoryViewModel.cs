@@ -8,7 +8,7 @@ using System.Collections.ObjectModel;
 
 namespace Labb2_Database_FridaKarlsson_NEU26G.ViewModels;
 
-partial public class InventoryViewModel : ObservableObject
+public partial class InventoryViewModel : ObservableObject
 {
     private readonly StoreService _storeService;
     private readonly InventoryService _inventoryService;
@@ -48,6 +48,19 @@ partial public class InventoryViewModel : ObservableObject
         _ = LoadInventoryAsync();
     }
 
+    partial void OnSelectedInventoryChanged(Lagersaldo? value)
+    {
+        if (value != null)
+        {
+            SelectedBook = Books.FirstOrDefault(b => b.Isbn13 == value.Isbn);
+            SelectedNumber = value.Antal.ToString();
+        }
+        else
+        {
+            ClearStockInputFields();
+        }
+    }
+
     [RelayCommand]
     private async Task AddStockAsync()
     {
@@ -65,6 +78,7 @@ partial public class InventoryViewModel : ObservableObject
         {
             await _inventoryService.AddOrUpdateStockAsync(SelectedStore!.ButikId, SelectedBook.Isbn13, number);
             await LoadInventoryAsync();
+            ClearStockInputFields();
         }
         catch (Exception ex)
         {
@@ -77,7 +91,7 @@ partial public class InventoryViewModel : ObservableObject
     {
         int number = 0;
 
-        if (SelectedInventory == null)
+        if (SelectedBook == null)
         {
             MessageBox.Show("Du måste välja en bok.");
             return;
@@ -85,10 +99,13 @@ partial public class InventoryViewModel : ObservableObject
 
         if (!TryValidateStockInput(ref number)) return;
 
+        if (MessageBox.Show($"Är du säker på att du vill ta bort {SelectedNumber} exemplar av {SelectedBook.Titel}?", "Bekräfta borttagning", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
+
         try
         {
-            await _inventoryService.RemoveStockAsync(SelectedStore!.ButikId, SelectedInventory.Isbn, number);
+            await _inventoryService.RemoveStockAsync(SelectedStore!.ButikId, SelectedBook.Isbn13, number);
             await LoadInventoryAsync();
+            ClearStockInputFields();
         }
         catch (Exception ex)
         {
@@ -166,6 +183,13 @@ partial public class InventoryViewModel : ObservableObject
         {
             MessageBox.Show($"Kunde ej hämta data från databasen: {ex.Message}");
         }
+    }
+
+    private void ClearStockInputFields()
+    {
+        SelectedBook = null;
+        SelectedNumber = "1";
+        SelectedInventory = null;
     }
 
 }

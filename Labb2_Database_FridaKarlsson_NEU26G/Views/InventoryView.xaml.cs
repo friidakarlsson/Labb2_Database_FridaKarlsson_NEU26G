@@ -1,26 +1,27 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Labb2_Database_FridaKarlsson_NEU26G.ViewModels;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
-namespace Labb2_Database_FridaKarlsson_NEU26G.Views
+
+namespace Labb2_Database_FridaKarlsson_NEU26G.Views;
+
+/// <summary>
+/// Interaction logic for InventoryView.xaml
+/// </summary>
+public partial class InventoryView : UserControl
 {
-    /// <summary>
-    /// Interaction logic for InventoryView.xaml
-    /// </summary>
-    public partial class InventoryView : UserControl
+    private readonly InventoryViewModel _inventoryViewModel; 
+    public InventoryView()
     {
-        public InventoryView()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
+
+        DataContext = _inventoryViewModel = new InventoryViewModel();
+
+        Loaded += InventoryView_Loaded;
+    }
+
+    private async void InventoryView_Loaded(object sender, RoutedEventArgs e)
+    {
+        await _inventoryViewModel.LoadDataCommand.ExecuteAsync(null);
     }
 }

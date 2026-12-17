@@ -4,8 +4,10 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Labb2_Database_FridaKarlsson_NEU26G.Views"
+             xmlns:viewmodels="clr-namespace:Labb2_Database_FridaKarlsson_NEU26G.ViewModels"
              mc:Ignorable="d"
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="450" d:DesignWidth="800"
+             d:DataContext="{d:DesignInstance Type=viewmodels:InventoryViewModel, IsDesignTimeCreatable=True}">
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -18,34 +20,108 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal">
-            <TextBlock Text="Välj Butik: " Margin="10 10 5 10" VerticalAlignment="Center" FontWeight="Bold"/>
+        <StackPanel 
+            Grid.ColumnSpan="2" 
+            Orientation="Horizontal"
+        >
+            <TextBlock 
+                Text="Välj Butik: " 
+                Margin="10 10 5 10" 
+                VerticalAlignment="Center" 
+                FontWeight="Bold"                
+            />
 
-            <ComboBox MinWidth="200" Margin="10 10 5 10"/>
+            <ComboBox 
+                MinWidth="200" 
+                Margin="10 10 5 10"
+                ItemsSource="{Binding Stores}"
+                SelectedItem="{Binding SelectedStore, UpdateSourceTrigger=PropertyChanged}"
+                DisplayMemberPath="Butiksnamn"
+            />
         </StackPanel>
 
-        <Separator Grid.Row="1" Grid.ColumnSpan="3" Margin="5 2 5 2"/>
+        <Separator 
+            Grid.Row="1" 
+            Grid.ColumnSpan="3" 
+            Margin="5 2 5 2"
+        />
 
-        <DataGrid Grid.Row="2" Grid.ColumnSpan="2" Margin="10">
+        <DataGrid 
+            Grid.Row="2" 
+            Grid.ColumnSpan="2" 
+            Margin="10"
+            ItemsSource="{Binding Inventory}"
+            SelectedItem="{Binding SelectedInventory}"
+            AutoGenerateColumns="False"
+            IsReadOnly="True"
+            VerticalScrollBarVisibility="Auto"
+            HorizontalScrollBarVisibility="Auto"
+            RowBackground="White"
+            AlternatingRowBackground="WhiteSmoke"
+        >
+            
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" Width="*"/>
+                <DataGridTextColumn Header="Titel" Binding="{Binding IsbnNavigation.Titel}" Width="3*"/>
+                <DataGridTextColumn Header="Antal" Binding="{Binding Antal}" Width="50"/>
+            </DataGrid.Columns>
 
         </DataGrid>
 
-            <StackPanel Grid.Row="2" Grid.Column="2" Margin="10" >
+            <StackPanel 
+                Grid.Row="2" 
+                Grid.Column="2" 
+                Margin="10" 
+            >
 
-                <TextBlock Text="Hantera lagersaldo" Margin="10 10 10 10" FontWeight="Bold"/>
+                <TextBlock 
+                    Text="Hantera lagersaldo" 
+                    Margin="10 10 10 10" 
+                    FontWeight="Bold"
+                />
 
-                <TextBlock Text="Välj bok från sortimentet: " Margin="10 15 10 5"/>
+                <TextBlock 
+                    Text="Välj bok från sortimentet: " 
+                    Margin="10 15 10 5"
+                />
 
-                <ComboBox Margin="10 5 10 5">
-                </ComboBox>
+            <ComboBox 
+                Margin="10 5 10 5"
+                ItemsSource="{Binding Books}"
+                SelectedItem="{Binding SelectedBook}"
+                
+                DisplayMemberPath="Titel"
+            />
 
-                <TextBlock Text="Antal: " Margin="10 5 10 5" />
+            <TextBlock 
+                Text="Antal: " 
+                Margin="10 5 10 5" 
+            />
 
-                <TextBox Margin="10 5 10 5">
-                </TextBox>
-
-                <Button Content="Lägg till/Uppdatera" Margin="10 20 10 5" Background="CornflowerBlue" Foreground="White" HorizontalAlignment="Stretch" />
-                <Button Content="Ta bort" Margin="10 5 10 5" Background="White" Foreground="Crimson" HorizontalAlignment="Stretch" BorderBrush="Crimson" BorderThickness="1.5"/>
+            <TextBox 
+                Margin="10 5 10 5"
+                Text="{Binding SelectedNumber, UpdateSourceTrigger=PropertyChanged}"
+            />
+                
+            <Button 
+                Content="Lägg till/Uppdatera" 
+                Margin="10 20 10 5" 
+                Background="CornflowerBlue" 
+                Foreground="White" 
+                HorizontalAlignment="Stretch" 
+                Command="{Binding AddStockCommand}"
+             />
+                
+            <Button 
+                Content="Ta bort" 
+                Margin="10 5 10 5" 
+                Background="White" 
+                Foreground="Crimson" 
+                HorizontalAlignment="Stretch" 
+                BorderBrush="Crimson" 
+                BorderThickness="1.5"
+                Command="{Binding RemoveStockCommand}"
+            />
 
             </StackPanel>
 
