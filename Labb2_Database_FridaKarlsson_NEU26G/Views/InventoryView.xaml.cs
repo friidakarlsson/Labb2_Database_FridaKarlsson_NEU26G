@@ -24,4 +24,13 @@ public partial class InventoryView : UserControl
     {
         await _inventoryViewModel.LoadDataCommand.ExecuteAsync(null);
     }
+
+    private void DataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (sender is DataGrid grid && grid.SelectedItem != null)
+        {
+            QuantityTextbox.Focus();
+            grid.ScrollIntoView(grid.SelectedItem);
+        }
+    }
 }

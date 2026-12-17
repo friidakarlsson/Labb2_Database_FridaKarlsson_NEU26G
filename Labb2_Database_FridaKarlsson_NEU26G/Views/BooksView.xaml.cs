@@ -1,6 +1,8 @@
 ﻿using Labb2_Database_FridaKarlsson_NEU26G.ViewModels;
 using System.Windows.Controls;
 using System.Windows;
+using System.ComponentModel;
+using System.Collections.Specialized;
 using Labb2_Database_FridaKarlsson_NEU26G.Services;
 using Labb2_Database_FridaKarlsson_NEU26G.Models;
 
@@ -26,7 +28,8 @@ public partial class BöckerView : UserControl
         Loaded += BöckerView_Loaded;
     }
 
-    private void SelectedAuthors_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+
+    private void SelectedAuthors_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
         if (_isSyncing) return;
 
@@ -36,6 +39,11 @@ public partial class BöckerView : UserControl
         foreach (Författare author in _booksViewModel.SelectedAuthors)
         {
             AuthorListBox.SelectedItems.Add(author);
+        }
+
+        if(_booksViewModel.SelectedAuthors.Count > 0)
+        {
+            AuthorListBox.ScrollIntoView(_booksViewModel.SelectedAuthors[0]);
         }
 
         _isSyncing = false;
@@ -59,5 +67,11 @@ public partial class BöckerView : UserControl
         }
 
         _isSyncing = false;
+    }
+
+    private void NewBookButton_Click(object sender, RoutedEventArgs e)
+    {
+        IsbnTextBox.Focus();
+        ReleaseDatePicker.DisplayDate = DateTime.Today;
     }
 }

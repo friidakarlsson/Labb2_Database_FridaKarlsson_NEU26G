@@ -1,19 +1,20 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <Style TargetType="{x:Type TextBlock}" x:Key="RightJustifiedTextCell">
+
+    <Style TargetType="{x:Type TextBlock}" x:Key="DefaultTextCell">
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Margin" Value="5"/>
+    </Style>
+
+    <Style TargetType="{x:Type TextBlock}" x:Key="RightJustifiedTextCell" BasedOn="{StaticResource DefaultTextCell}">
         <Setter Property="HorizontalAlignment" Value="Stretch"/>
         <Setter Property="TextAlignment" Value="Right"/>
     </Style>
     
     <Style TargetType="{x:Type DataGrid}">
-        <Style.Resources>
-            <Style TargetType="{x:Type DataGridCell}">
-                <Setter Property="HorizontalAlignment" Value="Stretch"/>
-                <Setter Property="Padding" Value="5"/>                
-            </Style>
-        </Style.Resources>
-
+        
         <Setter Property="AutoGenerateColumns" Value="False"/>
         <Setter Property="IsReadOnly" Value="True"/>
         <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
@@ -21,14 +22,20 @@
         <Setter Property="RowBackground" Value="White"/>
         <Setter Property="AlternatingRowBackground" Value="WhiteSmoke"/>
         <Setter Property="CanUserReorderColumns" Value="False"/>
-
         <Setter Property="CanUserResizeRows" Value="False"/>
-
-
-
     </Style>
 
-
+    <Style TargetType="TextBlock" x:Key="PlaceholderSearchField">
+        <Setter Property="Visibility" Value="Collapsed"/>
+        <Setter Property="Foreground" Value="Gray"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="IsHitTestVisible" Value="False"/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Path=Children[0].Text, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Grid}}" Value="">
+                <Setter Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
 
 
 </ResourceDictionary>

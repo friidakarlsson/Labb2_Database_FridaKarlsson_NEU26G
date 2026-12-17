@@ -117,11 +117,8 @@ public partial class BooksViewModel : ObservableObject
             return;
         }
 
-        if (!decimal.TryParse(Price, out decimal pris) || pris <= 0)
-        {
-            MessageBox.Show("Priset måste vara ett giltigt positivt tal.");
-            return;
-        }
+        decimal.TryParse(Price, out decimal pris);
+
 
         var bookToUpdate = new Böcker() { Isbn13 = SelectedBook.Isbn13, Titel = Title, Språk = Language, Pris = pris, Utgivningsdatum = ReleaseDate.HasValue ? DateOnly.FromDateTime(ReleaseDate.Value) : null, Författars = SelectedAuthors.ToList() };
 
@@ -206,6 +203,7 @@ public partial class BooksViewModel : ObservableObject
     private void ClearForm()
     {
         SelectedBook = null;
+        
         ClearBookInputFields();
     }
 

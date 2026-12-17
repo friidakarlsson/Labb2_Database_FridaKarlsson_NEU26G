@@ -24,8 +24,9 @@ public partial class AuthorsView : UserControl
         await _authorsViewModel.LoadAllAuthorsCommand.ExecuteAsync(null);
     }
 
-    private void NewButton_Click(object sender, System.Windows.RoutedEventArgs e)
+    private void NewAuthorButton_Click(object sender, System.Windows.RoutedEventArgs e)
     {
         FirstNameTextBox.Focus();
+        BirthDatePicker.DisplayDate = DateTime.Today;
     }
 }

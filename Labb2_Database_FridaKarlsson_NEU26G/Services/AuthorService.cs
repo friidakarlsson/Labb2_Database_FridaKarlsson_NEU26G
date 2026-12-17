@@ -14,6 +14,7 @@ public class AuthorService
         await using var context = new Labb1FridaKarlssonNeu26gContext();
 
         return await context.Författares
+            .Include(f => f.Isbn13s)
             .AsNoTracking()
             .OrderBy(f => f.Efternamn)
             .ThenBy(f => f.Förnamn)

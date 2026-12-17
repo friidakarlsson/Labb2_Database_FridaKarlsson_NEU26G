@@ -32,15 +32,16 @@
                 FontWeight="Bold"
             />
             <Grid>
+                
                 <TextBox 
+                    x:Name="SearchBookTextBox"
                     Margin="10 0 10 0"
                 />
+                
                 <TextBlock 
                     Text="Sök bok..." 
-                    Foreground="Gray" 
-                    VerticalAlignment="Center" 
-                    Margin="20 0 0 0" 
-                    IsHitTestVisible="False" 
+                    Style="{StaticResource PlaceholderSearchField}"
+                    Margin="15 0 0 0"
                 />
 
             </Grid>
@@ -55,10 +56,11 @@
             ItemsSource="{Binding Books}"
             SelectedItem="{Binding SelectedBook}"
         >
+            
             <DataGrid.Columns>
-                <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn13}" Width="Auto"/>
-                <DataGridTextColumn Header="Titel" Binding="{Binding Titel}" Width="2*"/>
-                <DataGridTextColumn Header="Språk" Binding="{Binding Språk}" Width="*"/>
+                <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn13}" Width="Auto" ElementStyle="{StaticResource DefaultTextCell}"/>
+                <DataGridTextColumn Header="Titel" Binding="{Binding Titel}" Width="2*" ElementStyle="{StaticResource DefaultTextCell}"/>
+                <DataGridTextColumn Header="Språk" Binding="{Binding Språk}" Width="*" ElementStyle="{StaticResource DefaultTextCell}"/>
                 <DataGridTextColumn Header="Utgivningsdatum" Binding="{Binding Utgivningsdatum}" ElementStyle="{StaticResource RightJustifiedTextCell}" Width="Auto"/>
                 <DataGridTextColumn Header="Pris" Binding="{Binding Pris}" ElementStyle="{StaticResource RightJustifiedTextCell}" Width="*"/>
             </DataGrid.Columns>
@@ -85,6 +87,7 @@
             />
 
             <TextBox 
+                x:Name="IsbnTextBox"
                 Margin="10 5 10 5" 
                 Text="{Binding Isbn13, UpdateSourceTrigger=PropertyChanged}"
             />
@@ -142,9 +145,10 @@
             />
             
             <DatePicker 
+                x:Name="ReleaseDatePicker"
                 Margin="10 5 10 5" 
                 Language="sv-SE"
-                SelectedDate="{Binding ReleaseDate, UpdateSourceTrigger=PropertyChanged}"                
+                SelectedDate="{Binding ReleaseDate}"
             />
 
             <TextBlock 
@@ -174,6 +178,7 @@
                     Margin="10 10 10 5" 
                     HorizontalAlignment="Stretch"
                     Command="{Binding ClearFormCommand}"
+                    Click="NewBookButton_Click"
                 />
                 
                 <Button 

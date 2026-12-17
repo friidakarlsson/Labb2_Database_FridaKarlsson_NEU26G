@@ -61,6 +61,14 @@ public partial class InventoryViewModel : ObservableObject
         }
     }
 
+    partial void OnSelectedBookChanged(Böcker? value)
+    {
+        if(value != null)
+        {
+            SelectedInventory = Inventory.FirstOrDefault(i => i.Isbn == value.Isbn13);
+        }
+    }
+
     [RelayCommand]
     private async Task AddStockAsync()
     {
