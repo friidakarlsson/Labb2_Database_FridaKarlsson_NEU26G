@@ -126,6 +126,7 @@ public partial class AuthorsViewModel : ObservableObject
     [RelayCommand]
     private async Task LoadAllAuthorsAsync()
     {
+        AuthorSearch = string.Empty;
         Authors.Clear();
         _allAuthors.Clear();
 

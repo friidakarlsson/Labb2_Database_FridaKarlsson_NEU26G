@@ -160,6 +160,7 @@ public partial class BooksViewModel : ObservableObject
     [RelayCommand]
     private async Task LoadAllBooksAsync()
     {
+        BookSearch = string.Empty;
         Books.Clear();
         Authors.Clear();
         _allBooks.Clear();
