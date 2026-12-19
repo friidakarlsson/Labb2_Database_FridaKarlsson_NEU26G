@@ -81,7 +81,16 @@
                     <Border Padding="5" Background="LightGray">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="Böcker: " FontWeight="Bold" Margin="0 0 10 0"/>
-                            <ItemsControl ItemsSource="{Binding Isbn13s}" DisplayMemberPath="Titel" FontStyle="Italic"/>
+                            <ItemsControl ItemsSource="{Binding Isbn13s}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding Titel}" FontStyle="Italic"/>
+                                            <TextBlock Text="{Binding BokGenreText}" Foreground="DimGray"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
                         </StackPanel>
                     </Border>
                 </DataTemplate>
@@ -148,8 +157,6 @@
                 <Button 
                     Content="Ny/Rensa" 
                     Grid.Column="0" 
-                    Margin="10 10 10 5" 
-                    HorizontalAlignment="Stretch"
                     Command="{Binding ClearFormCommand}"
                     Click="NewAuthorButton_Click"
                 />

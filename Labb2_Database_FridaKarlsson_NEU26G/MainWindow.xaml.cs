@@ -1,24 +1,19 @@
-﻿using System.Text;
+﻿
+using Labb2_Database_FridaKarlsson_NEU26G.ViewModels;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
-namespace Labb2_Database_FridaKarlsson_NEU26G
+namespace Labb2_Database_FridaKarlsson_NEU26G;
+
+/// <summary>
+/// Interaction logic for MainWindow.xaml
+/// </summary>
+public partial class MainWindow : Window
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
-    public partial class MainWindow : Window
+    private readonly MainWindowViewModel _mainWindowViewModel;
+    public MainWindow()
     {
-        public MainWindow()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
+
+        DataContext = _mainWindowViewModel = new MainWindowViewModel();
     }
 }

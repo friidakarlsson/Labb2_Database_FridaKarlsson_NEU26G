@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using Labb2_Database_FridaKarlsson_NEU26G.Models;
 using Labb2_Database_FridaKarlsson_NEU26G.Services;
 using System.Collections.ObjectModel;
@@ -101,6 +102,7 @@ public partial class BooksViewModel : ObservableObject
         {
             await _bookService.AddBookAsync(newBook);
             await LoadAllBooksAsync();
+            WeakReferenceMessenger.Default.Send(new StatusMessage($"Boken {newBook.Titel} har lagts till."));
             ClearBookInputFields();
         }
         catch (Exception ex)
@@ -126,6 +128,7 @@ public partial class BooksViewModel : ObservableObject
         {
             await _bookService.UpdateBookAsync(bookToUpdate);
             await LoadAllBooksAsync();
+            WeakReferenceMessenger.Default.Send(new StatusMessage($"Boken {bookToUpdate.Titel} har uppdaterats."));
             ClearBookInputFields();
         }
         catch (Exception ex)
@@ -147,8 +150,10 @@ public partial class BooksViewModel : ObservableObject
 
         try
         {
+            string removedBookTitle = SelectedBook.Titel;
             await _bookService.RemoveBookAsync(SelectedBook);
             await LoadAllBooksAsync();
+            WeakReferenceMessenger.Default.Send(new StatusMessage($"Boken {removedBookTitle} har raderats."));
             ClearBookInputFields();
         }
         catch (Exception ex)

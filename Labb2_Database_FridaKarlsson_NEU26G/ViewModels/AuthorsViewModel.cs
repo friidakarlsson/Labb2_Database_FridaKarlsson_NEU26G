@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using Labb2_Database_FridaKarlsson_NEU26G.Models;
 using Labb2_Database_FridaKarlsson_NEU26G.Services;
 using System.Collections.ObjectModel;
@@ -70,6 +71,7 @@ public partial class AuthorsViewModel : ObservableObject
         {
             await _authorService.AddAuthorAsync(newAuthor);
             await LoadAllAuthorsAsync();
+            WeakReferenceMessenger.Default.Send(new StatusMessage($"Författaren {newAuthor.FörfattarNamn} har sparats."));
             ClearAuthorInputFields();
         }
         catch (Exception ex)
@@ -92,6 +94,7 @@ public partial class AuthorsViewModel : ObservableObject
         {
             await _authorService.UpdateAuthorAsync(authorToUpdate);
             await LoadAllAuthorsAsync();
+            WeakReferenceMessenger.Default.Send(new StatusMessage($"Författaren {authorToUpdate.FörfattarNamn} har uppdaterats."));
             ClearAuthorInputFields();
         }
         catch (Exception ex)
@@ -113,8 +116,11 @@ public partial class AuthorsViewModel : ObservableObject
 
         try
         {
+            string removedAuthorName = SelectedAuthor.FörfattarNamn;
+
             await _authorService.RemoveAuthorAsync(SelectedAuthor.Id);
             await LoadAllAuthorsAsync();
+            WeakReferenceMessenger.Default.Send(new StatusMessage($"Författaren {removedAuthorName} har raderats."));
             ClearAuthorInputFields();
         }
         catch (Exception ex)

@@ -5,10 +5,12 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Labb2_Database_FridaKarlsson_NEU26G"
         xmlns:views="clr-namespace:Labb2_Database_FridaKarlsson_NEU26G.Views"
+        xmlns:viewmodels="clr-namespace:Labb2_Database_FridaKarlsson_NEU26G.ViewModels"
         xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
         mc:Ignorable="d"
         WindowStartupLocation="CenterScreen"
         Language="sv-SE" Icon="/Assets/bokhandel-v2.ico"
+        d:DataContext="{d:DesignInstance Type=viewmodels:MainWindowViewModel, IsDesignTimeCreatable=True}"
         Title="Bokhandel" Height="600" Width="950" MinHeight="613" MinWidth="670">
     <Grid>
         <Grid.RowDefinitions>
@@ -46,6 +48,6 @@
             </TabItem>
         </TabControl>
 
-        <TextBlock Grid.Row="1" Text="Redo" Margin="5" />
+        <TextBlock Grid.Row="1" Text="{Binding StatusText}" Margin="5" />
     </Grid>
 </Window>

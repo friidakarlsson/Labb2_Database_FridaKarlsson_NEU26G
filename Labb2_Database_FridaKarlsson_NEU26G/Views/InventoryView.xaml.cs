@@ -30,6 +30,7 @@ public partial class InventoryView : UserControl
         if (sender is DataGrid grid && grid.SelectedItem != null)
         {
             QuantityTextbox.Focus();
+            QuantityTextbox.CaretIndex = QuantityTextbox.Text.Length;
             grid.ScrollIntoView(grid.SelectedItem);
         }
     }

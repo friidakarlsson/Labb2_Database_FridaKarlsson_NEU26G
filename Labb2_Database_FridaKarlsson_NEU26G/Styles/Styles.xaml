@@ -53,6 +53,7 @@
     <Style TargetType="{x:Type Button}" x:Key="AddSaveButton" BasedOn="{StaticResource {x:Type Button}}">
         <Setter Property="Background" Value="CornflowerBlue"/>
         <Setter Property="Foreground" Value="White"/>
+        <Setter Property="IsDefault" Value="True"/>
     </Style>
 
     <Style TargetType="{x:Type Button}" x:Key="DeleteButton" BasedOn="{StaticResource {x:Type Button}}">
@@ -61,7 +62,5 @@
         <Setter Property="BorderBrush" Value="Crimson"/>
         <Setter Property="BorderThickness" Value="1.5"/>
     </Style>
-
-
 
 </ResourceDictionary>

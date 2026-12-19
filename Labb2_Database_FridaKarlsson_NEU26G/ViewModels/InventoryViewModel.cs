@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Messaging;
 using Labb2_Database_FridaKarlsson_NEU26G.Models;
 using Labb2_Database_FridaKarlsson_NEU26G.Services;
 using CommunityToolkit.Mvvm.Input;
@@ -84,8 +85,11 @@ public partial class InventoryViewModel : ObservableObject
 
         try
         {
+            string booktitle = SelectedBook.Titel;
+
             await _inventoryService.AddOrUpdateStockAsync(SelectedStore!.ButikId, SelectedBook.Isbn13, number);
             await LoadInventoryAsync();
+            WeakReferenceMessenger.Default.Send(new StatusMessage($"Lade till {number} exemplar av {booktitle}."));
             ClearStockInputFields();
         }
         catch (Exception ex)
@@ -111,8 +115,10 @@ public partial class InventoryViewModel : ObservableObject
 
         try
         {
+            string booktitle = SelectedBook.Titel;
             await _inventoryService.RemoveStockAsync(SelectedStore!.ButikId, SelectedBook.Isbn13, number);
             await LoadInventoryAsync();
+            WeakReferenceMessenger.Default.Send(new StatusMessage($"Tog bort {number} exemplar av {booktitle}."));
             ClearStockInputFields();
         }
         catch (Exception ex)

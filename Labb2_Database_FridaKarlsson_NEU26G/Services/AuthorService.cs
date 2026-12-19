@@ -15,6 +15,7 @@ public class AuthorService
 
         return await context.Författares
             .Include(f => f.Isbn13s)
+            .ThenInclude(b => b.Genres)
             .AsNoTracking()
             .OrderBy(f => f.Efternamn)
             .ThenBy(f => f.Förnamn)
