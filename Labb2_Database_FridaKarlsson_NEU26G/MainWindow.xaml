@@ -5,9 +5,10 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Labb2_Database_FridaKarlsson_NEU26G"
         xmlns:views="clr-namespace:Labb2_Database_FridaKarlsson_NEU26G.Views"
+        xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
         mc:Ignorable="d"
         WindowStartupLocation="CenterScreen"
-        Language="sv-SE"
+        Language="sv-SE" Icon="/Assets/bokhandel-v2.ico"
         Title="Bokhandel" Height="600" Width="950" MinHeight="613" MinWidth="670">
     <Grid>
         <Grid.RowDefinitions>
@@ -16,13 +17,31 @@
         </Grid.RowDefinitions>
 
         <TabControl Margin="10">
-            <TabItem Header="Lagersaldo">
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <fa:IconBlock Icon="ClipboardList" VerticalAlignment="Center" Margin="0 0 6 0"/>
+                        <AccessText Text="_Lagersaldo" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </TabItem.Header>
                 <views:InventoryView />
             </TabItem>
-            <TabItem Header="Böcker">
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <fa:IconBlock Icon="Book" VerticalAlignment="Center" Margin="0 0 6 0"/>
+                        <AccessText Text="_Böcker" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </TabItem.Header>
                 <views:BöckerView />
             </TabItem> 
-            <TabItem Header="Författare">
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <fa:IconBlock Icon="UserPen" VerticalAlignment="Center" Margin="0 0 6 0"/>
+                        <AccessText Text="_Författare" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </TabItem.Header>
                 <views:AuthorsView />
             </TabItem>
         </TabControl>

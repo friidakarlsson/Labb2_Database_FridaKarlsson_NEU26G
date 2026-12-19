@@ -101,20 +101,14 @@
             <Button 
                 Content="Lägg till/Uppdatera" 
                 Margin="10 20 10 5" 
-                Background="CornflowerBlue" 
-                Foreground="White" 
-                HorizontalAlignment="Stretch" 
+                Style="{StaticResource AddSaveButton}"
                 Command="{Binding AddStockCommand}"
              />
                 
             <Button 
                 Content="Ta bort" 
                 Margin="10 5 10 5" 
-                Background="White" 
-                Foreground="Crimson" 
-                HorizontalAlignment="Stretch" 
-                BorderBrush="Crimson" 
-                BorderThickness="1.5"
+                Style="{StaticResource DeleteButton}"
                 Command="{Binding RemoveStockCommand}"
             />
 

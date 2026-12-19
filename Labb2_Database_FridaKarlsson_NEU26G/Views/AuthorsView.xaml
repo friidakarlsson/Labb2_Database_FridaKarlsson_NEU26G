@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Labb2_Database_FridaKarlsson_NEU26G.Views"
              xmlns:viewmodels="clr-namespace:Labb2_Database_FridaKarlsson_NEU26G.ViewModels"
+             xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800"
              d:DataContext="{d:DesignInstance Type=viewmodels:AuthorsViewModel, IsDesignTimeCreatable=True}">
@@ -42,18 +43,18 @@
                 DockPanel.Dock="Right"
             >
                 <TextBox 
-                    x:Name="searchBox"
                     Width="300" 
                     Margin="5 0 5 0"
                     Text="{Binding AuthorSearch, UpdateSourceTrigger=PropertyChanged}"
                 />
 
                 <TextBlock 
-                    x:Name="SearchAuthorTextBox"
-                    Text="Sök författare..." 
                     Style="{StaticResource PlaceholderSearchField}"
                     Margin="10 0 0 0"
-                />
+                >
+                    <fa:IconBlock Icon="Search"/>
+                    <Run Text=" Sök författare..."/>
+                </TextBlock>
 
 
 
@@ -80,7 +81,7 @@
                     <Border Padding="5" Background="LightGray">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="Böcker: " FontWeight="Bold" Margin="0 0 10 0"/>
-                            <ItemsControl ItemsSource="{Binding Isbn13s}" DisplayMemberPath="Titel" FontStyle="Italic"/>                            
+                            <ItemsControl ItemsSource="{Binding Isbn13s}" DisplayMemberPath="Titel" FontStyle="Italic"/>
                         </StackPanel>
                     </Border>
                 </DataTemplate>
@@ -156,10 +157,7 @@
                 <Button 
                     Content="Spara" 
                     Grid.Column="1" 
-                    Margin="10 10 10 5"
-                    Background="CornflowerBlue" 
-                    Foreground="White" 
-                    HorizontalAlignment="Stretch"
+                    Style="{StaticResource AddSaveButton}"
                     Command="{Binding SaveAuthorCommand}"
                 />
 
@@ -168,12 +166,7 @@
             <Button
                 Content="Ta bort" 
                 Grid.ColumnSpan="2" 
-                Margin="10 10 10 5" 
-                Background="White" 
-                Foreground="Crimson" 
-                HorizontalAlignment="Stretch" 
-                BorderBrush="Crimson" 
-                BorderThickness="1.5"
+                Style="{StaticResource DeleteButton}"
                 Command="{Binding RemoveAuthorCommand}"
             />
 

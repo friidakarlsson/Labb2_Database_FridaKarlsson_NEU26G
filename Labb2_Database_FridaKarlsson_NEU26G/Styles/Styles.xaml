@@ -12,9 +12,9 @@
         <Setter Property="HorizontalAlignment" Value="Stretch"/>
         <Setter Property="TextAlignment" Value="Right"/>
     </Style>
-    
+
     <Style TargetType="{x:Type DataGrid}">
-        
+
         <Setter Property="AutoGenerateColumns" Value="False"/>
         <Setter Property="IsReadOnly" Value="True"/>
         <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
@@ -36,6 +36,32 @@
             </DataTrigger>
         </Style.Triggers>
     </Style>
+
+    <Style TargetType="{x:Type Button}">
+        <Setter Property="Margin" Value="10 10 10 5"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Padding" Value="10 6"/>
+
+        <Style.Resources>
+            <Style TargetType="{x:Type Border}">
+                <Setter Property="CornerRadius" Value="5"/>
+            </Style>
+        </Style.Resources>
+    </Style>
+
+    <Style TargetType="{x:Type Button}" x:Key="AddSaveButton" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Background" Value="CornflowerBlue"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <Style TargetType="{x:Type Button}" x:Key="DeleteButton" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="Foreground" Value="Crimson"/>
+        <Setter Property="BorderBrush" Value="Crimson"/>
+        <Setter Property="BorderThickness" Value="1.5"/>
+    </Style>
+
 
 
 </ResourceDictionary>

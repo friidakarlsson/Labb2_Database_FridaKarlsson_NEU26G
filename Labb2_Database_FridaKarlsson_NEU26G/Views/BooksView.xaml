@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Labb2_Database_FridaKarlsson_NEU26G.Views"
              xmlns:viewmodels="clr-namespace:Labb2_Database_FridaKarlsson_NEU26G.ViewModels"
+             xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800"
              d:DataContext="{d:DesignInstance Type=viewmodels:BooksViewModel, IsDesignTimeCreatable=True}">
@@ -34,15 +35,17 @@
             <Grid>
                 
                 <TextBox 
-                    x:Name="SearchBookTextBox"
                     Margin="10 0 10 0"
+                    Text="{Binding BookSearch, UpdateSourceTrigger=PropertyChanged}"
                 />
-                
-                <TextBlock 
-                    Text="Sök bok..." 
+
+                <TextBlock                    
                     Style="{StaticResource PlaceholderSearchField}"
                     Margin="15 0 0 0"
-                />
+                >
+                    <fa:IconBlock Icon="Search"/>
+                    <Run Text=" Sök bok..."/>
+                </TextBlock>
 
             </Grid>
         </StackPanel>
@@ -175,8 +178,6 @@
                 <Button 
                     Content="Ny/Rensa" 
                     Grid.Column="0" 
-                    Margin="10 10 10 5" 
-                    HorizontalAlignment="Stretch"
                     Command="{Binding ClearFormCommand}"
                     Click="NewBookButton_Click"
                 />
@@ -184,10 +185,7 @@
                 <Button 
                     Content="Spara" 
                     Grid.Column="1" 
-                    Margin="10 10 10 5" 
-                    Background="CornflowerBlue" 
-                    Foreground="White" 
-                    HorizontalAlignment="Stretch"
+                    Style="{StaticResource AddSaveButton}"
                     Command="{Binding SaveBookCommand}"
                 />
                 
@@ -196,12 +194,7 @@
             <Button 
                 Content="Ta bort" 
                 Grid.ColumnSpan="2" 
-                Margin="10 10 10 5" 
-                Background="White" 
-                Foreground="Crimson" 
-                HorizontalAlignment="Stretch" 
-                BorderBrush="Crimson" 
-                BorderThickness="1.5"
+                Style="{StaticResource DeleteButton}"
                 Command="{Binding RemoveBookCommand}"
             />
 
