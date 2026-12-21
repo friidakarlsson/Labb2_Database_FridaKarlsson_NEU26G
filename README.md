@@ -6,7 +6,7 @@ Uppgiften går ut på att skapa en applikation kopplad mot bokhandelsdatabasen f
 Appen har skrivits i WPF, XAML, C# och är uppbyggd enligt Model-View-ViewModel (MVVM)-arkitektur med CommunityToolkit.Mvvm och Entity Framework Core (Database-First).
 
 ### Kom igång och köra applikationen
-För att köra projektet lokalt behövs **.NET SDK** (Windows), **Visual Studio** samt **SQL Server** (t.ex. SQL Server Express eller LocalDB) och **SSMS**.
+För att köra projektet lokalt behövs **Visual Studio** (med .NET Desktop development), **SQL Server** och **SSMS**.
 
 1. **Klona repot:** Klona projektet och öppna `.slnx`-filen i Visual Studio.
 2. **Återställ databasen:** I mappen `Database` i repot finns en färdig backup-fil (`.bak`) för databasen. Öppna **SQL Server Management Studio (SSMS)**, högerklicka på **Databases** -> **Restore Database...**, välj **Device** och peka ut `.bak`-filen i projektets `Database`-mapp.
