@@ -9,8 +9,8 @@ Appen har skrivits i WPF, XAML, C# och är uppbyggd enligt Model-View-ViewModel 
 För att köra projektet lokalt behövs **Visual Studio** (med .NET Desktop development), **SQL Server** och **SSMS**.
 
 1. **Klona repot:** Klona projektet och öppna `.slnx`-filen i Visual Studio.
-2. **Återställ databasen:** I mappen `Database` i repot finns en färdig backup-fil (`.bak`) för databasen. Öppna **SQL Server Management Studio (SSMS)**, högerklicka på **Databases** -> **Restore Database...**, välj **Device** och peka ut `.bak`-filen i projektets `Database`-mapp.
-3. **Konfigurera User Secrets:** Anslutningssträngen byggs upp med `ConfigurationBuilder` och `SqlConnectionStringBuilder` (Windows-autentisering) utifrån värden i .NET User Secrets. Högerklicka på projektet **Labb2_Database_FridaKarlsson_NEU26G** i *Solution Explorer*, välj **Manage User Secrets**, klistra in följande JSON och fyll i dina egna värden:
+2. **Återställ databasen:** I mappen `Database` i repot finns en färdig backup-fil (`.bak`) för databasen. Öppna **SQL Server Management Studio (SSMS)** och anslut med **Windows Authentication** (bocka i **Trust Server Certificate**). Högerklicka sedan på **Databases** -> **Restore Database...**, välj **Device** och peka ut `.bak`-filen i projektets `Database`-mapp.
+3. **Konfigurera User Secrets:** Anslutningssträngen byggs upp utifrån värden i .NET User Secrets. Högerklicka på projektet **Labb2_Database_FridaKarlsson_NEU26G** i *Solution Explorer*, välj **Manage User Secrets**, klistra in följande JSON och fyll i dina egna värden:
 
 ```json
 {
