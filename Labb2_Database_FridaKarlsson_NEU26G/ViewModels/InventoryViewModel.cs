@@ -132,6 +132,8 @@ public partial class InventoryViewModel : ObservableObject
     {
         try
         {
+            int? activeStoreId = SelectedStore?.ButikId;
+
             var allStores = await _storeService.GetAllStoresAsync();
             var allBooks = await _bookService.GetAllBooksAsync();
 
@@ -148,7 +150,15 @@ public partial class InventoryViewModel : ObservableObject
                 Books.Add(book);
             }
 
-            SelectedStore = Stores.FirstOrDefault();
+            if(activeStoreId.HasValue)
+            {
+                SelectedStore = Stores.FirstOrDefault(s => s.ButikId == activeStoreId);
+            }
+            else
+            {
+                SelectedStore = Stores.FirstOrDefault();
+            }
+
         }
         catch (Exception ex)
         {

@@ -97,8 +97,8 @@
             </DataGrid.RowDetailsTemplate>
 
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Förnamn" Binding="{Binding Förnamn}" Width="*" ElementStyle="{StaticResource DefaultTextCell}"/>
                 <DataGridTextColumn Header="Efternamn" Binding="{Binding Efternamn}" Width="*" ElementStyle="{StaticResource DefaultTextCell}"/>
+                <DataGridTextColumn Header="Förnamn" Binding="{Binding Förnamn}" Width="*" ElementStyle="{StaticResource DefaultTextCell}"/>
                 <DataGridTextColumn Header="Födelsedatum" Binding="{Binding Födelsedatum}" Width="*" ElementStyle="{StaticResource RightJustifiedTextCell}"/>
             </DataGrid.Columns>
             

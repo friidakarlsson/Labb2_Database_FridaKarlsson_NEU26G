@@ -74,4 +74,14 @@ public partial class BöckerView : UserControl
         IsbnTextBox.Focus();
         ReleaseDatePicker.DisplayDate = DateTime.Today;
     }
+
+    private async void AddAuthorButton_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new AddAuthorWindow { Owner = Window.GetWindow(this) };
+
+        if (dialog.ShowDialog() == true)
+        {
+            await _booksViewModel.ReloadAuthorsAsync();
+        }
+    }
 }

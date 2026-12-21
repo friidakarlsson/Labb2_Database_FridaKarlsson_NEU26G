@@ -42,6 +42,7 @@ public partial class BooksViewModel : ObservableObject
     private DateTime? _releaseDate;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsNewbook))]
     private Böcker? _selectedBook;
 
     [ObservableProperty]
@@ -50,6 +51,7 @@ public partial class BooksViewModel : ObservableObject
     [ObservableProperty]
     private string _bookSearch = string.Empty;
     private List<Böcker> _allBooks = new List<Böcker>();
+    public bool IsNewbook { get => SelectedBook == null; }
 
 
     partial void OnSelectedBookChanged(Böcker? value)
@@ -191,6 +193,39 @@ public partial class BooksViewModel : ObservableObject
             MessageBox.Show($"Kunde ej hämta böcker från databasen: {ex.Message}");
         }
     }
+
+    public async Task ReloadAuthorsAsync()
+    {
+        var selectedIds = SelectedAuthors.Select(a => a.Id).ToList();
+        Authors.Clear();
+
+        try
+        {
+            var authors = await _authorService.GetAllAuthorsAsync();
+
+            foreach (var author in authors)
+            {
+                Authors.Add(author);
+
+                if (selectedIds.Contains(author.Id))
+                {
+                    SelectedAuthors.Add(author);
+                }
+
+            }
+
+            var newAuthor = Authors.OrderByDescending(a => a.Id).FirstOrDefault();
+            if (newAuthor != null)
+            {
+                SelectedAuthors.Add(newAuthor);
+            }
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Kunde ej ladda författare: {ex.Message}");
+        }
+    }
+    
 
     [RelayCommand]
     private async Task SaveBookAsync()

@@ -35,6 +35,7 @@ public partial class AuthorsViewModel : ObservableObject
     [ObservableProperty]
     private string _authorSearch = string.Empty;
     private List<Författare> _allAuthors = new List<Författare>();
+    public Action? OnAuthorSaved { get; set; }
 
     partial void OnSelectedAuthorChanged(Författare? value)
     {
@@ -73,6 +74,7 @@ public partial class AuthorsViewModel : ObservableObject
             await LoadAllAuthorsAsync();
             WeakReferenceMessenger.Default.Send(new StatusMessage($"Författaren {newAuthor.FörfattarNamn} har sparats."));
             ClearAuthorInputFields();
+            OnAuthorSaved?.Invoke();
         }
         catch (Exception ex)
         {

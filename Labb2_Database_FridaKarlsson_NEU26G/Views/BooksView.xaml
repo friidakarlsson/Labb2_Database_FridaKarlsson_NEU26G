@@ -93,6 +93,7 @@
                 x:Name="IsbnTextBox"
                 Margin="10 5 10 5" 
                 Text="{Binding Isbn13, UpdateSourceTrigger=PropertyChanged}"
+                IsEnabled="{Binding IsNewbook}"
             />
 
             <TextBlock 
@@ -154,20 +155,43 @@
                 SelectedDate="{Binding ReleaseDate}"
             />
 
-            <TextBlock 
-                Text="Författare: " 
-                Margin="10 5 10 0" 
-            />
+            <DockPanel
+                Margin="10 0 10 0"
+            >
+                <TextBlock 
+                    DockPanel.Dock="Left"
+                    Text="Författare: " 
+                    VerticalAlignment="Center"
 
+                />
+
+                <Button
+                    DockPanel.Dock="Right"
+                    Content="+ Ny författare"
+                    HorizontalAlignment="Right"
+                    Margin="0 5 0 5"
+                    Padding="8 2"
+                    FontSize="11.5"
+                    Click="AddAuthorButton_Click"   
+                >
+                    
+                </Button>
+                
+            </DockPanel>
             <ListBox 
                 x:Name="AuthorListBox"
                 Height="100" 
                 Margin="10 5 10 5"
                 ItemsSource="{Binding Authors, UpdateSourceTrigger=PropertyChanged}"
                 SelectionMode="Multiple"
-                DisplayMemberPath="FörfattarNamn"
                 SelectionChanged="AuthorListBox_SelectionChanged"
-            />
+            >
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <CheckBox Content="{Binding FörfattarNamn}" IsChecked="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>  
+            </ListBox>
 
             <Grid>
                 <Grid.ColumnDefinitions>
