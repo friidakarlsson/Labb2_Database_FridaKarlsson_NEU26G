@@ -74,6 +74,7 @@
             ItemsSource="{Binding Authors}"
             SelectedItem="{Binding SelectedAuthor}"
             RowDetailsVisibilityMode="VisibleWhenSelected"
+            HeadersVisibility="Column"
         >
 
             <DataGrid.RowDetailsTemplate>
@@ -91,6 +92,9 @@
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
+
+                            <TextBlock Text="Inga registrerade böcker." DataContext="{Binding Isbn13s}" Style="{StaticResource EmptyRowDetailsTextblock}" />
+
                         </StackPanel>
                     </Border>
                 </DataTemplate>

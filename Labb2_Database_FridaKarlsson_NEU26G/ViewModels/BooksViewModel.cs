@@ -230,6 +230,8 @@ public partial class BooksViewModel : ObservableObject
     [RelayCommand]
     private async Task SaveBookAsync()
     {
+        string savedIsbn = Isbn13;
+
         if(SelectedBook == null)
         {
             await AddBookAsync();
@@ -238,6 +240,8 @@ public partial class BooksViewModel : ObservableObject
         {
             await UpdateBookAsync();
         }
+
+        SelectedBook = Books.FirstOrDefault(b => b.Isbn13 == savedIsbn);
     }
 
     [RelayCommand]

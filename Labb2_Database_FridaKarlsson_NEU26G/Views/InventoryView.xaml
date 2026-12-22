@@ -53,6 +53,7 @@
             ItemsSource="{Binding Inventory}"
             SelectedItem="{Binding SelectedInventory}"
             SelectionChanged="DataGrid_SelectionChanged"
+            HeadersVisibility="Column"
         >
             
             <DataGrid.Columns>

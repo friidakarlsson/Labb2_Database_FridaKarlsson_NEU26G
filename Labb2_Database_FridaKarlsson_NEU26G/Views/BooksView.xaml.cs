@@ -45,6 +45,10 @@ public partial class BöckerView : UserControl
         {
             AuthorListBox.ScrollIntoView(_booksViewModel.SelectedAuthors[0]);
         }
+        else if (AuthorListBox.Items.Count > 0)
+        {
+            AuthorListBox.ScrollIntoView(AuthorListBox.Items[0]);
+        }
 
         _isSyncing = false;
     }
@@ -73,6 +77,11 @@ public partial class BöckerView : UserControl
     {
         IsbnTextBox.Focus();
         ReleaseDatePicker.DisplayDate = DateTime.Today;
+
+        if (AuthorListBox.Items.Count > 0)
+        {
+            AuthorListBox.ScrollIntoView(AuthorListBox.Items[0]);
+        }
     }
 
     private async void AddAuthorButton_Click(object sender, RoutedEventArgs e)
@@ -82,6 +91,14 @@ public partial class BöckerView : UserControl
         if (dialog.ShowDialog() == true)
         {
             await _booksViewModel.ReloadAuthorsAsync();
+        }
+    }
+
+    private void BooksDataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (BooksDataGrid.SelectedItem != null)
+        {
+            BooksDataGrid.ScrollIntoView(BooksDataGrid.SelectedItem);
         }
     }
 }
